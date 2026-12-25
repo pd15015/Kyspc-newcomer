@@ -24,7 +24,7 @@ PHOTO_IMG = ATT / "12642-b628c3b8dea349bfa8a832dd1b8d4303.jpg"
 EXEC_URL = "https://script.google.com/macros/s/AKfycbwQt8Aj4wbS18EqlupP1m0YfCIfbDrhstJzpUDd689Yy5MBUSuBQkn27aKy0L13mCzqGA/exec"
 PORT = 8124
 BASE = f"http://127.0.0.1:{PORT}/index.html"
-ADMIN_PIN = os.environ.get("KYSPC_ADMIN_PIN", "15015")
+ADMIN_PIN = os.environ.get("KYSPC_ADMIN_PIN", "")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -138,6 +138,10 @@ async def main():
         await page.wait_for_timeout(400)
 
         # ── 관리자 PIN ──
+        if not ADMIN_PIN:
+            print("SKIP admin UI tests (set KYSPC_ADMIN_PIN to run them)")
+            await browser.close()
+            return
         await page.click("#adminOpen")
         await page.wait_for_selector("#pinOverlay:not([hidden])", timeout=5000)
         await page.fill("#pinInput", "0000")
