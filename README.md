@@ -38,6 +38,8 @@
   `phone_home` · `phone_mobile` · `memo` · `note` · `card_url` 이 **아예 포함되지 않습니다**.
   공개 응답은 `id, visit_date, week_label, status, name_ko, name_en, gender, baptized, prev_church, referrer,
   photo_url, family_names_only` 뿐입니다.
+- 관리자 설정에서 이 보호를 끄면(`hide_private_public=FALSE`) 공개 `list` 응답에 연락처·생년월일·카드 원본이
+  포함되고, 성도 화면 카드에도 「연락처 정보」 칸이 함께 보입니다. 기본값은 켜짐(보호)입니다.
 - 관리자 PIN을 함께 보낸 `list`/`admin_list` 만 전체 필드를 돌려줍니다.
 - OpenAI API 키는 Apps Script `PropertiesService.getScriptProperties()` 의 `OPENAI_API_KEY` 에만 저장하며
   시트·프론트엔드·응답 어디에도 남지 않습니다. (공개 저장소 `Code.gs` 의 기본 PIN 은 자리표시자입니다)
@@ -65,6 +67,7 @@ POST 는 `Content-Type: text/plain` 으로 JSON 본문을 보내는 방식을 �
 | --- | --- |
 | `Newcomers` | `id`, `visit_date`, `week_label`, `status`, `name_ko`, `name_en`, `dob`, `gender`, `baptized`, `prev_church`, `email`, `address`, `phone_home`, `phone_mobile`, `family_info`(JSON), `referrer`, `memo`, `note`, `photo_url`, `card_url`, `created_at`, `updated_at`, `visible` |
 | `Config` | `key`, `value` — `title`, `subtitle`, `admin_pin`, `hide_private_public`, `openai_configured` |
+| — | Apps Script `PropertiesService`: `OPENAI_API_KEY`, `PHOTO_FOLDER_ID` |
 
 ## 파일
 
