@@ -1010,9 +1010,9 @@
     if (famPub) out += kv('가족', famPub, '', true);
     out += '</div>';
 
-    if (state.admin){
+    if (state.admin || state.config.hide_private_public === 'FALSE'){
       out += '<div class="adminbox">';
-      out += '<div class="abt">🔒 관리자 전용 정보</div>';
+      out += '<div class="abt">' + (state.admin ? '🔒 관리자 전용 정보' : '연락처 정보') + '</div>';
       out += '<div class="grid2">';
       out += kv('생년월일', fmtDot(n.dob), '미기재');
       if (n.phone_mobile){

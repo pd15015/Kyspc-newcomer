@@ -121,7 +121,7 @@ function listPayload_(admin) {
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (!admin && !r.visible) continue;
-    items.push(admin ? adminItem_(r) : publicItem_(r));
+    items.push(admin ? adminItem_(r) : publicItem_(r, !conf.hidePrivatePublic));
   }
 
   items.sort(function (a, b) {
@@ -148,7 +148,8 @@ function listPayload_(admin) {
     admin: !!admin,
     config: {
       title: conf.title,
-      subtitle: conf.subtitle
+      subtitle: conf.subtitle,
+      hide_private_public: conf.hidePrivatePublic ? 'TRUE' : 'FALSE'
     },
     newcomers: items,
     weeks: weeks,
@@ -156,7 +157,6 @@ function listPayload_(admin) {
   };
 
   if (admin) {
-    payload.config.hide_private_public = conf.hidePrivatePublic ? 'TRUE' : 'FALSE';
     payload.meta = {
       openaiConfigured: isOpenAiConfigured_(),
       folderUrl: getPhotoFolderUrl_(),
@@ -166,8 +166,10 @@ function listPayload_(admin) {
   return payload;
 }
 
-/** 공개 응답: 환영카드에 적힌 공개 정보만. 연락처·생년월일·메모·카드 원본은 절대 넣지 않는다. */
-function publicItem_(r) {
+/** 공개 응답: 기본(hide_private_public=TRUE)은 환영카드의 공개 정보만.
+ *  withPrivate=true(관리자가 hide_private_public=FALSE 로 설정)이면 연락처·생년월일 등 전체 필드를 내려준다. */
+function publicItem_(r, withPrivate) {
+  if (withPrivate) return adminItem_(r);
   return {
     id: r.id,
     visit_date: r.visit_date,
